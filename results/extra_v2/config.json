@@ -1,0 +1,30 @@
+{
+  "static_thresholds": {
+    "StaticThreshold_Conservative": {
+      "memory_to_limit_ratio_gt": 0.85,
+      "p95_latency_ms_gt": 500.0,
+      "http_error_rate_gt": 0.2,
+      "logic": "OR",
+      "consecutive_samples": 2
+    },
+    "StaticThreshold_Sensitive": {
+      "memory_to_limit_ratio_gt": 0.7,
+      "p95_latency_ms_gt": 300.0,
+      "http_error_rate_gt": 0.1,
+      "logic": "OR",
+      "consecutive_samples": 2
+    }
+  },
+  "cv": {
+    "outer_splits": 5,
+    "inner_splits": 4,
+    "random_seed": 42,
+    "threshold_min": 0.1,
+    "threshold_max": 0.9,
+    "threshold_steps": 81,
+    "consecutive_samples_alarm": 2,
+    "normal_run_duration_sec": 600.0,
+    "lead_target_sec": 30.0,
+    "restart_recovery_sec": 5.0
+  }
+}

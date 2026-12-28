@@ -1,0 +1,2 @@
+stack,fault,guardrail,detect_time_after_fault_sec,restart_time_sec,oom_killed,outage_prevented,false_restart
+node,memory_leak,on,20.23,11.07,no,yes,no

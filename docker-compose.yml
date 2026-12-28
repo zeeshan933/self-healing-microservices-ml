@@ -1,0 +1,126 @@
+services:
+  app-node:
+    build: ./apps/node
+    image: ${DOCKER_NAMESPACE:-muhammadzeeshan933}/selfheal-app-node:${IMAGE_TAG:-latest}
+    container_name: app-node
+    ports:
+      - "3000:3000"
+    mem_limit: ${APP_NODE_MEM_LIMIT:-256m}
+    memswap_limit: ${APP_NODE_MEM_LIMIT:-256m}
+    cpus: ${APP_NODE_CPUS:-0.5}
+    restart: "no"
+
+  app-python:
+    build: ./apps/python
+    image: ${DOCKER_NAMESPACE:-muhammadzeeshan933}/selfheal-app-python:${IMAGE_TAG:-latest}
+    container_name: app-python
+    ports:
+      - "8000:8000"
+    mem_limit: ${APP_PYTHON_MEM_LIMIT:-256m}
+    memswap_limit: ${APP_PYTHON_MEM_LIMIT:-256m}
+    cpus: ${APP_PYTHON_CPUS:-0.5}
+    restart: "no"
+
+  app-php:
+    build: ./apps/php
+    image: ${DOCKER_NAMESPACE:-muhammadzeeshan933}/selfheal-app-php:${IMAGE_TAG:-latest}
+    container_name: app-php
+    ports:
+      - "8081:8080"
+    mem_limit: ${APP_PHP_MEM_LIMIT:-256m}
+    memswap_limit: ${APP_PHP_MEM_LIMIT:-256m}
+    cpus: ${APP_PHP_CPUS:-0.5}
+    restart: "no"
+
+  cadvisor:
+    image: ghcr.io/google/cadvisor:v0.61.1
+    container_name: cadvisor
+    privileged: true
+    ports:
+      - "8080:8080"
+    command:
+      - --docker_only=true
+      - --housekeeping_interval=5s
+      - --max_housekeeping_interval=10s
+      - --store_container_labels=false
+      - --disable_metrics=advtcp,cpu_topology,cpuset,hugetlb,memory_numa,percpu,process,referenced_memory,resctrl,sched,tcp,udp
+    volumes:
+      # Linux VM-internal mounts for Windows Docker Desktop (WSL2 backend)
+      - /:/rootfs:ro
+      - /var/run:/var/run:rw
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+      - /dev/disk:/dev/disk:ro
+    mem_limit: 256m
+    cpus: 0.5
+    restart: unless-stopped
+
+  prometheus:
+    build: ./prometheus
+    image: ${DOCKER_NAMESPACE:-muhammadzeeshan933}/selfheal-prometheus:${IMAGE_TAG:-latest}
+    container_name: prometheus
+    ports:
+      - "9090:9090"
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=24h
+    depends_on:
+      - cadvisor
+    mem_limit: 256m
+    cpus: 0.5
+    restart: unless-stopped
+
+  locust:
+    build: ./locust
+    image: ${DOCKER_NAMESPACE:-muhammadzeeshan933}/selfheal-locust:${IMAGE_TAG:-latest}
+    container_name: locust
+    depends_on:
+      - app-node
+      - app-python
+      - app-php
+    volumes:
+      - locust_results:/mnt/results
+    command:
+      - --headless
+      - --locustfile=/mnt/locust/locustfile.py
+      - --host=http://app-node:3000
+      - --users=${LOCUST_USERS:-6}
+      - --spawn-rate=${LOCUST_SPAWN_RATE:-2}
+      - --run-time=${LOCUST_RUN_TIME:-2m}
+      - --csv=/mnt/results/locust
+      - --csv-full-history
+    mem_limit: 256m
+    cpus: 0.5
+    restart: "no"
+
+  guardrail:
+    build:
+      context: .
+      dockerfile: guardrail/Dockerfile
+    image: ${DOCKER_NAMESPACE:-muhammadzeeshan933}/selfheal-guardrail:${IMAGE_TAG:-latest}
+    container_name: guardrail
+    depends_on:
+      - prometheus
+      - app-node
+      - app-python
+      - app-php
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      PROMETHEUS_URL: http://prometheus:9090
+      USE_INTERNAL_URLS: "1"
+      MODEL_DIR: ${MODEL_DIR:-models}
+      GUARDRAIL_DRY_RUN: ${GUARDRAIL_DRY_RUN:-false}
+      GUARDRAIL_STACKS: ${GUARDRAIL_STACKS:-}
+      SEND_TEST_EMAIL: ${SEND_TEST_EMAIL:-false}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./logs:/app/logs
+    mem_limit: 512m
+    cpus: 0.5
+    restart: unless-stopped
+
+volumes:
+  locust_results:

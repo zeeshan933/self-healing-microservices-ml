@@ -1,0 +1,51 @@
+{
+  "stacks": {
+    "node": {
+      "container": "app-node",
+      "host_url": "http://localhost:3000",
+      "internal_url": "http://app-node:3000"
+    },
+    "python": {
+      "container": "app-python",
+      "host_url": "http://localhost:8000",
+      "internal_url": "http://app-python:8000"
+    },
+    "php": {
+      "container": "app-php",
+      "host_url": "http://localhost:8081",
+      "internal_url": "http://app-php:8080"
+    }
+  },
+  "prometheus_url": "http://localhost:9090",
+  "locust": {
+    "users": 6,
+    "spawn_rate": 2
+  },
+  "fault_ranges": {
+    "memory_leak": {
+      "mb_per_sec_min": 3.0,
+      "mb_per_sec_max": 6.0
+    },
+    "cpu_loop": {
+      "intensity_min": 3.0,
+      "intensity_max": 6.0,
+      "ramp_sec_min": 90,
+      "ramp_sec_max": 150
+    },
+    "error_spike": {
+      "rate_min": 0.65,
+      "rate_max": 0.90,
+      "ramp_sec_min": 90,
+      "ramp_sec_max": 150
+    }
+  },
+  "failure_thresholds": {
+    "cpu_p95_latency_ms": 1000.0,
+    "cpu_p95_consecutive_sec": 10,
+    "health_fail_consecutive_sec": 10,
+    "health_timeout_sec": 2.0,
+    "error_rate_threshold": 0.50,
+    "error_window_sec": 10,
+    "error_min_requests": 3
+  }
+}

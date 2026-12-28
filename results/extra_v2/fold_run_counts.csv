@@ -1,0 +1,6 @@
+fold,node_error_spike,node_memory_leak,node_normal,php_error_spike,php_memory_leak,php_normal,python_cpu_loop,python_error_spike,python_memory_leak,python_normal,total_runs
+1,2,2,2,2,2,2,2,2,2,2,20
+2,2,2,2,2,2,2,2,2,2,2,20
+3,2,2,2,2,2,2,2,2,2,2,20
+4,2,2,2,2,2,2,2,2,2,2,20
+5,2,2,2,2,2,2,2,2,2,2,20

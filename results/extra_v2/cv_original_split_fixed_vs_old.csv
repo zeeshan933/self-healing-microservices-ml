@@ -1,0 +1,4 @@
+model,pr_auc_mean,f1_mean,fault_detected,fault_total,pre_fault_fa,normal_runs_with_fa,normal_total,median_lead_sec_mean,fault_detected_unfixed_same_sklearn,median_lead_unfixed_same_sklearn,fault_detected_old_csv,normal_fa_old_csv,median_lead_old_csv,delta_lead_vs_unfixed_same_sklearn,delta_lead_vs_old_csv
+LogReg_Balanced,0.9428444831743953,0.902693929475187,70,70,0,1,30,46.443000000000005,70,46.443000000000005,70,1,46.443000000000005,0.0,0.0
+RandomForest,0.9315559174632136,0.8936682865310525,70,70,3,1,30,48.528200000000005,70,50.72420000000001,70,4,53.6409,-2.2,-5.11
+LightGBM_Weighted,0.9351516662293863,0.8895622475247702,69,70,0,0,30,46.8928,69,46.8928,69,0,46.8928,0.0,0.0

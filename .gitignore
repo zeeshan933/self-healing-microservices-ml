@@ -1,0 +1,39 @@
+# Secrets & local environment
+.env
+*.pem
+*.key
+
+# Virtual environments & Python caches
+.venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Large binary archives & dataset packages (hosted on Docker Hub & Kaggle)
+selfheal-images.tar.gz
+*.tar.gz
+kaggle_dataset/
+kaggle_dataset.zip
+kaggle_header_*.png
+data/
+
+# Runtime logs, aborted dry runs & local notes
+logs/
+locust/results/*
+!locust/results/.gitkeep
+results/aborted/
+report/
+Steps note.txt
+*.bak
+
+# Maintainer upload helper scripts
+push_docker_hub.sh
+push_docker_hub.ps1
+update_docker_hub_docs.sh
+update_docker_hub_docs.py
+
+# OS artifacts
+.DS_Store
+Thumbs.db

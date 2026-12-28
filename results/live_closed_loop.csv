@@ -1,0 +1,4 @@
+stack,injected_fault,predicted_fault,detect_time_after_fault_sec,measured_restart_recovery_sec,total_time_to_recover_sec,oom_killed,outage_prevented
+python,memory_leak,normal,5.9,2.37,8.27,False,True
+python,cpu_loop,cpu_loop,15.9,2.62,18.52,False,True
+python,error_spike,error_spike,20.9,2.84,23.74,False,True

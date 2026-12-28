@@ -1,0 +1,18 @@
+{
+  "stacks": [
+    "node",
+    "python",
+    "php"
+  ],
+  "interval_sec": 5,
+  "history_maxlen": 12,
+  "warmup_ticks": 14,
+  "consecutive_alerts": 2,
+  "cooldown_sec": 120,
+  "max_restarts_in_window": 3,
+  "restart_window_minutes": 30,
+  "health_timeout_sec": 30.0,
+  "health_poll_sec": 0.5,
+  "alert_log_path": "logs/guardrail_alerts.log",
+  "ticks_csv_path": "logs/guardrail_ticks.csv"
+}

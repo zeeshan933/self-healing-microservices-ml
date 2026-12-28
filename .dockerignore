@@ -1,0 +1,11 @@
+.env
+.venv
+**/__pycache__
+*.pyc
+data
+results
+logs
+report
+*.bak
+Steps note.txt
+locust/results
